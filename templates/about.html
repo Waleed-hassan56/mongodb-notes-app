@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About - iNotes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="/">iNotes</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/about">About</a>
+            </li>
+          </ul>
+          <div class="d-flex">
+            {% if user_email %}
+              <span class="navbar-text me-3">Welcome, {{ user_email }}</span>
+              <a href="/logout" class="btn btn-outline-danger">Logout</a>
+            {% else %}
+              <a href="/login" class="btn btn-outline-primary me-2">Login</a>
+              <a href="/signup" class="btn btn-primary">Sign Up</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- About Section -->
+    <div class="container my-5">
+      <h2 class="text-center mb-4">About iNotes</h2>
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h4 class="card-title">Welcome to iNotes!</h4>
+          <p class="card-text">
+            <strong>iNotes</strong> is a lightweight and user-friendly <em>Notes Management System</em> built using <strong>FastAPI, MongoDB, and Bootstrap</strong>.
+            It allows users to create, view, and organize notes efficiently with an easy-to-use interface.
+          </p>
+
+          <h5 class="mt-4">Main Features:</h5>
+          <ul>
+            <li>Create, edit, your personal notes.</li>
+            <li>Mark notes as important to prioritize them.</li>
+            <li>Store and manage your data securely using MongoDB.</li>
+            <li>Fully responsive Bootstrap design.</li>
+          </ul>
+
+          <h5 class="mt-4">About the Developer:</h5>
+          <p>
+            This web application was developed by <strong>Waleed Hassan</strong> as a personal project to explore and master modern
+            full-stack development using Python and FastAPI. It reflects his dedication to building clean, practical, and functional web systems.
+          </p>
+
+          <blockquote class="blockquote text-center mt-4">
+            <p>“Built with code and creativity — by Waleed.”</p>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 mt-5 bg-light border-top">
+      <small>© 2025 iNotes | Developed by <strong>Waleed Hassan</strong></small>
+    </footer>
+  </body>
+</html>
